@@ -90,7 +90,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 // Readable on white (text ≥ 4.5:1) and as avatar backgrounds under white text
-const SPEAKER_COLORS = ['#2563EB', '#D9480F', '#0E7C66', '#B8336A', '#1F6FB2', '#8A5A00'];
+const SPEAKER_COLORS = ['#7646D6', '#D9480F', '#0E7C66', '#B8336A', '#1F6FB2', '#8A5A00'];
 
 const parseDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -1999,13 +1999,14 @@ function fillMeetingGroups() {
     const tid = Number(teamSel.value) || null;
     const keep = projSel.value;
     const groups = teams.filter((t) => !tid || t.id === tid).map((t) => [t, projects.filter((p) => p.team_id === t.id)]).filter(([, ps]) => ps.length);
-    projSel.replaceChildren(
+    // replaceChildren() does not flatten arrays (it would print "[object HTMLOptionElement]"): nn() does
+    projSel.replaceChildren(...nn(
       el('option', { value: '', text: !isAdmin() ? 'Choose the project…' : projects.length ? 'No project' : 'Add on the “Team” page' }),
-      groups.map(([t, ps]) => el('optgroup', { label: t.name }, ps.map((p) => el('option', { value: p.id, text: p.name, selected: String(p.id) === keep })))));
+      groups.map(([t, ps]) => el('optgroup', { label: t.name }, ps.map((p) => el('option', { value: p.id, text: p.name, selected: String(p.id) === keep }))))));
   };
-  teamSel.replaceChildren(
+  teamSel.replaceChildren(...nn(
     el('option', { value: '', text: teams.length ? 'No team' : 'Add on the “Team” page' }),
-    teams.map((t) => el('option', { value: t.id, text: t.name, selected: String(t.id) === keepTeam })));
+    teams.map((t) => el('option', { value: t.id, text: t.name, selected: String(t.id) === keepTeam }))));
   teamSel.onchange = paintProjects;
   projSel.onchange = () => {
     const p = byId(projects, Number(projSel.value));

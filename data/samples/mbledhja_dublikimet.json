@@ -1,0 +1,12 @@
+{"audio": "(shembull i shkruar me dorë për demonstrimin e kontrollit të dublikimeve)", "language": "sq", "segments": [],
+ "utterances": [
+  {"speaker": "Folësi 1", "start": 0.0, "end": 6.0, "text": "Mirëdita. Le t'i shohim shpejt punët për projektin e pagave."},
+  {"speaker": "Folësi 1", "start": 6.5, "end": 13.0, "text": "Arta, problemi me hyrjen në sistem ende po del te disa përdorues. A mundesh me e rregullu?"},
+  {"speaker": "Folësi 2", "start": 13.5, "end": 18.0, "text": "Po, unë po vazhdoj me të, e mbaroj deri të premten."},
+  {"speaker": "Folësi 3", "start": 18.5, "end": 26.0, "text": "Për eksportin e raportit të pagave në CSV, s'po arrij këtë javë. Le ta shtyjmë për të premten tjetër."},
+  {"speaker": "Folësi 1", "start": 26.5, "end": 29.0, "text": "Në rregull, Blerim, atëherë deri të premten tjetër."},
+  {"speaker": "Folësi 3", "start": 29.5, "end": 37.0, "text": "Edhe diçka: timeout-i te invoice API po del prapë, pas deploy-it të djeshëm. Duhet me e hap prapë dhe me e rregullu."},
+  {"speaker": "Folësi 1", "start": 37.5, "end": 41.0, "text": "Mirë, merre ti Blerim prapë."},
+  {"speaker": "Folësi 2", "start": 41.5, "end": 48.0, "text": "Dhe duhet me shkru teste për invoice API, që mos me na ndodh më. Këtë e marr unë, deri në fund të muajit."},
+  {"speaker": "Folësi 1", "start": 48.5, "end": 52.0, "text": "Shkëlqyeshëm. Faleminderit të gjithëve."}
+ ]}
